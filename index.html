@@ -53,7 +53,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
         <p class="meaning">An apple the wind has dropped from the tree.</p>
 
         <p class="thesis">AirDrop for Windows and Linux, rebuilt from the bytes up.</p>
-        <p class="lede">Windfall is a from-scratch implementation of Apple's AirDrop protocol, worked out by capturing and measuring it. Nothing is wrapped and nothing is taken on faith: every layer is tested against software we did not write. Real iPhones have AirDropped photos to it, and they arrived byte for byte.</p>
+        <p class="lede">Send files between Windows and an iPhone using Share → AirDrop. The Windows preview uses a dedicated TP-Link Archer T2U USB adapter. No iPhone app or Linux computer needed. Without the adapter, use the <a href="#phone-page">Safari option</a> over shared Wi-Fi.</p>
 
         <div class="cta">
           <a class="btn solid" href="https://github.com/UvejsGj/Windfall">Get the code</a>
@@ -62,7 +62,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
         <ul class="facts">
           <li>MIT licence</li>
           <li>C# on .NET 8</li>
-          <li>279 tests, all passing</li>
+          <li>Windows preview</li>
         </ul>
       </div>
 
@@ -91,23 +91,23 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     <section class="sec" id="status">
       <header data-rise>
         <span class="label">Where it stands</span>
-        <span class="note">Transfer figures come from recorded sessions with real iPhones.</span>
+        <span class="note">Real iPhone transfers and software simulations are reported separately.</span>
       </header>
       <div class="body">
-        <h2 data-rise>Working, slowly and not every time.</h2>
+        <h2 data-rise>AirDrop works both ways with the Archer T2U.</h2>
         <dl class="figs">
-          <div data-rise><dt data-count="279">279</dt><dd>tests, all passing</dd></div>
-          <div data-rise><dt>3</dt><dd>iOS versions received from: 26.6, 27.0 and 27.0.1</dd></div>
-          <div data-rise><dt>1 in 3</dt><dd>recent transfers complete</dd></div>
-          <div data-rise><dt>12–27</dt><dd>KB/s on the one Wi-Fi card tested</dd></div>
+          <div data-rise><dt>398</dt><dd>Windows app and protocol tests passed</dd></div>
+          <div data-rise><dt>50 MiB</dt><dd>ZIP verified on a real iPhone round trip</dd></div>
+          <div data-rise><dt>50</dt><dd>simulated round trips with matching hashes</dd></div>
+          <div data-rise><dt>1 GiB</dt><dd>largest file verified in simulation</dd></div>
         </dl>
         <ul class="rows">
-          <li data-rise><span class="k">iPhone to Windfall</span><span class="chip ok">Works</span><span class="d">Photos arrive byte for byte: one image, several in one share, and PNGs that mix compressed and stored blocks. A failed share leaves nothing behind.</span></li>
-          <li data-rise><span class="k">How often</span><span class="chip slow">About 1 in 3</span><span class="d">3 of 10 in session 10, none of 17 at a second place in sessions 11 and 12, then 3 of 10 there in session 13. Every recent success finished within about 15 seconds.</span></li>
-          <li data-rise><span class="k">How fast</span><span class="chip slow">12–27 KB/s</span><span class="d">On an Intel AX211. A 200 KB photo takes about 15 s and a 2.5 MB one about 100 s. The largest share to arrive was 6.4 MB, four photos. About 25 MB fails.</span></li>
-          <li data-rise><span class="k">Windfall to iPhone</span><span class="chip open">Untested</span><span class="d">The sender is proven only against opendrop, an independent implementation of the same protocol.</span></li>
-          <li data-rise><span class="k">Phone setting</span><span class="chip">Everyone for 10 Minutes</span><span class="d">Contacts Only needs an identity issued by Apple, which a non-Apple device cannot hold.</span></li>
-          <li data-rise><span class="k">Windows on its own</span><span class="chip no">Cannot reach an iPhone</span><span class="d">The radio has to be Linux, booted directly or used as a bridge. From Windows, Windfall reaches another Windfall, opendrop, or a Mac set to browse all interfaces. Without AirDrop, the <a href="#phone-page">phone page</a> moves files between an iPhone and Windows over ordinary Wi-Fi.</span></li>
+          <li data-rise><span class="k">Windows to iPhone</span><span class="chip ok">Tested</span><span class="d">A photo, a video and ZIP files arrived on an iPhone. A 100 MiB send also completed, but large transfers can still disconnect.</span></li>
+          <li data-rise><span class="k">iPhone to Windows</span><span class="chip ok">Tested</span><span class="d">Photos arrived on Windows. A 50 MiB ZIP sent to the phone and back matched the original byte for byte.</span></li>
+          <li data-rise><span class="k">USB adapter</span><span class="chip slow">One model tested</span><span class="d">Use a dedicated Archer T2U with USB ID <code>2357:011F</code>. Setup replaces its Wi-Fi driver. Keep your regular internet connection on a different adapter. <a href="https://github.com/UvejsGj/Windfall/tree/codex/archer-t2u">Read the setup guide</a>.</span></li>
+          <li data-rise><span class="k">Built-in Intel AX211</span><span class="chip open">Simulation only</span><span class="d">The simulator handles packet batches, delayed replies and interrupted transfers. Physical AirDrop remains untested. Keep your Intel driver installed and Secure Boot on. <a href="https://github.com/UvejsGj/Windfall/tree/codex/ax211-native">Follow development</a>.</span></li>
+          <li data-rise><span class="k">iPhone settings</span><span class="chip ">Everyone for 10 Minutes</span><span class="d">Turn on Bluetooth and Wi-Fi, keep the phone unlocked and approve only your own transfers. Restore your usual visibility afterward.</span></li>
+          <li data-rise><span class="k">No USB adapter?</span><span class="chip ok">Safari</span><span class="d">Scan a code to transfer files both ways on the same trusted Wi-Fi network. The <a href="#phone-page">phone page</a> works without AirDrop.</span></li>
         </ul>
       </div>
     </section>
@@ -119,7 +119,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       </header>
       <div class="body">
         <h2 data-rise>The one thing to understand first.</h2>
-        <p data-rise>AirDrop finds its peers over AWDL, a second Wi-Fi link layer that shares the radio with the normal connection in time slots, on a schedule kept by every Apple device in range. Windows gives an application no way to drive a Wi-Fi card like that, and an iPhone looks for AirDrop nowhere else.</p>
+        <p data-rise>AirDrop finds nearby devices over AWDL, a Wi-Fi link that runs on a shared schedule. The Windows preview uses the Archer for this link, leaving the PC’s regular Wi-Fi adapter available for internet access.</p>
         <p data-rise>The beacon that starts every transfer shows why there is no way around it. It is 18 bytes long.</p>
 
         <div class="bytes-wrap">
@@ -139,8 +139,8 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
         </ul>
         <p class="verdict" data-rise>No field names a channel, an address or a transport. The beacon cannot send a peer anywhere else. It can only mean: wake AWDL.</p>
 
-        <h3 data-rise>Why it is slow</h3>
-        <p data-rise>The speed is the radio, and that is measured. The card under test can only listen in plain monitor mode, so it never acknowledges the frames the phone sends. The phone takes each frame as lost and sends it again until it reaches its retry limit.</p>
+        <h3 data-rise>Why the early Linux tests were slow</h3>
+        <p data-rise>In the early Linux tests, the Intel AX211 listened in monitor mode and did not acknowledge incoming frames. The phone kept retrying them. The 12–27 KB/s measured there applies to that setup.</p>
         <div class="frames" data-rise role="img" aria-label="Seven transmissions of the same frame: one first attempt and six resends.">
           <span class="first" style="--i:0">sent</span><span style="--i:1">again</span><span style="--i:2">again</span><span style="--i:3">again</span><span style="--i:4">again</span><span style="--i:5">again</span><span style="--i:6">again</span>
         </div>
@@ -163,9 +163,9 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
           <li data-rise><span class="k">DVZip</span><span class="d"><span class="cap">Built</span>Chunked zlib with stored blocks, and a gzip fallback</span><span class="d"><span class="cap">Checked against</span><b>Real iPhone uploads.</b> No other implementation exists to compare with</span></li>
           <li data-rise><span class="k">mDNS</span><span class="d"><span class="cap">Built</span>The DNS wire format and the AirDrop service records</span><span class="d"><span class="cap">Checked against</span><b>python-zeroconf</b>, which resolves PTR, SRV, TXT and both address families</span></li>
           <li data-rise><span class="k">TLS and HTTP</span><span class="d"><span class="cap">Built</span>Self-signed certificates and a minimal HTTP/1.1 client and server</span><span class="d"><span class="cap">Checked against</span><b>opendrop</b>, as client and as server</span></li>
-          <li data-rise><span class="k">Discover, Ask, Upload</span><span class="d"><span class="cap">Built</span>The transfer state machine, both halves</span><span class="d"><span class="cap">Checked against</span><b>opendrop</b> both ways, byte-identical, and <b>iPhones</b> for receiving</span></li>
+          <li data-rise><span class="k">Discover, Ask, Upload</span><span class="d"><span class="cap">Built</span>The transfer state machine, both halves</span><span class="d"><span class="cap">Checked against</span><b>opendrop</b> both ways, byte-identical, and <b>iPhones</b> in both directions with the Archer</span></li>
           <li data-rise><span class="k">Continuity beacon</span><span class="d"><span class="cap">Built</span>A Bluetooth capture tool and a parser</span><span class="d"><span class="cap">Checked against</span><b>A real iPhone</b>, not a write-up</span></li>
-          <li data-rise><span class="k">AWDL link</span><span class="d"><span class="cap">Built</span>Not built here. <a href="https://github.com/seemoo-lab/owl">OWL</a> provides <code>awdl0</code> on Linux</span><span class="d"><span class="cap">Checked against</span>This is the layer that limits everything above it</span></li>
+          <li data-rise><span class="k">AWDL link</span><span class="d"><span class="cap">Built</span>The Windows preview uses a dedicated Archer T2U. <a href="https://github.com/seemoo-lab/owl">OWL</a> provides <code>awdl0</code> on Linux</span><span class="d"><span class="cap">Checked against</span>Real iPhones with the Archer on Windows and OWL on Linux</span></li>
         </ul>
       </div>
     </section>
@@ -173,21 +173,21 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     <section class="sec" id="routes">
       <header data-rise>
         <span class="label">Routes</span>
-        <span class="note">The project is kept on three branches. Each has its own README.</span>
+        <span class="note">Choose a setup based on the hardware you have.</span>
       </header>
       <div class="body">
         <h2 data-rise>Three ways across.</h2>
         <div class="routes">
           <article class="route" data-rise>
-            <span class="br">main</span>
+            <span class="br">Windows preview</span>
             <h3>AirDrop for Windows</h3>
-            <p>The protocol library, a desktop app and a command line. On an ordinary network it reaches another Windfall, opendrop, or a Mac.</p>
-            <a href="https://github.com/UvejsGj/Windfall">Open main</a>
+            <p>Use native AirDrop with Bluetooth and a dedicated Archer T2U on 64-bit Windows. Check the USB ID before changing its driver.</p>
+            <a href="https://github.com/UvejsGj/Windfall/tree/codex/archer-t2u">Open the Windows preview</a>
           </article>
           <article class="route" data-rise>
             <span class="br">linux</span>
-            <h3>The route that reaches an iPhone</h3>
-            <p>The same code as a Linux command-line tool. With OWL as the radio, every iPhone transfer recorded so far ran here.</p>
+            <h3>AirDrop on Linux</h3>
+            <p>The Linux command-line tool uses OWL for its radio link. This was the setup for the early iPhone tests in the lab notes.</p>
             <a href="https://github.com/UvejsGj/Windfall/tree/linux">Open linux</a>
           </article>
           <article class="route" data-rise>
@@ -207,7 +207,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       </header>
       <div class="body">
         <h2 data-rise>The third way across, step by step.</h2>
-        <p data-rise>The phone-page branch does not use AirDrop. The PC shows a code, the iPhone's camera reads it, and Safari opens a small page that the PC serves over the Wi-Fi both already share. The PC asks before it reads a single byte of a file. The film goes through it in nine steps.</p>
+        <p data-rise>The phone-page branch does not use AirDrop. The PC shows a code, the iPhone's camera reads it, and Safari opens a small page that the PC serves over the Wi-Fi both already share. The PC asks before it reads a single byte of a file. This earlier film describes Windows with ordinary Wi-Fi. The dedicated Archer preview now adds a separate AirDrop option.</p>
       </div>
 
       <figure class="reel" data-rise>
@@ -343,7 +343,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
         <span class="note">Needs the .NET 8 SDK. The desktop app is Windows only. The command line also runs on Linux.</span>
       </header>
       <div class="body">
-        <h2 data-rise>Build it and send something.</h2>
+        <h2 data-rise>Build the main branch.</h2>
 <pre data-rise><code>git clone https://github.com/UvejsGj/Windfall.git
 cd Windfall
 dotnet build
@@ -352,7 +352,7 @@ dotnet run --project src/Windfall.App              <span class="c"># the desktop
 dotnet run --project src/Windfall.Cli -- receive
 dotnet run --project src/Windfall.Cli -- send photo.jpg
 dotnet run --project src/Windfall.Cli -- browse    <span class="c"># list nearby peers</span></code></pre>
-        <p data-rise>To receive from an iPhone, clone the <a href="https://github.com/UvejsGj/Windfall/tree/linux">linux branch</a> and follow the <a href="https://github.com/UvejsGj/Windfall/blob/main/docs/bridge-hardware-setup.md">hardware runbook</a>. The receiver asks before it saves anything, and that prompt is the only real security boundary in the protocol.</p>
+        <p data-rise>For iPhone AirDrop on Windows, follow the <a href="https://github.com/UvejsGj/Windfall/tree/codex/archer-t2u">Archer preview instructions</a> instead of the main build above. On Linux, use the <a href="https://github.com/UvejsGj/Windfall/tree/linux">Linux guide</a>. The <a href="https://github.com/UvejsGj/Windfall/tree/codex/ax211-native">built-in Wi-Fi project</a> is for software testing only.</p>
       </div>
     </section>
 
@@ -362,7 +362,7 @@ dotnet run --project src/Windfall.Cli -- browse    <span class="c"># list nearby
         <span class="note">What was observed is kept apart from what was only read.</span>
       </header>
       <div class="body">
-        <h2 data-rise>Each finding is dated and labelled.</h2>
+        <h2 data-rise>Earlier lab notes.</h2>
         <ul class="log">
           <li data-rise><time datetime="2026-10-08">2026-10-08</time><span class="v">SESSION 13</span><span><a href="notes.html#2026-10-08--session-13-transfers-work-again-at-the-same-place-the-decline-was-too-slow">Transfers work again at the same place. The decline was too slow.</a></span></li>
           <li data-rise><time datetime="2026-09-22">2026-09-22</time><span class="v yes">CONFIRMED</span><span><a href="notes.html#2026-09-22--confirmed-the-phone-is-never-acknowledged-and-resends-every-frame-7-times">The phone is never acknowledged, and resends every frame about 7 times.</a></span></li>
